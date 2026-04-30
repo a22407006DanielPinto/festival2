@@ -10,10 +10,10 @@ class Palco(models.Model):
     nome = models.CharField(max_length=100)
     capacidade = models.PositiveIntegerField(default=0)
     imagem = models.ImageField(upload_to="palcos/", null=True, blank=True)
+    acessibilidade_mobilidade_reduzida = models.BooleanField(default=False) 
 
     def __str__(self):
         return self.nome
-
 
 class Dia(models.Model):
     data = models.DateField()
@@ -21,7 +21,6 @@ class Dia(models.Model):
 
     def __str__(self):
         return str(self.data)
-
 
 class Concerto(models.Model):
     banda = models.ForeignKey(Banda, on_delete=models.CASCADE, related_name="concertos")
